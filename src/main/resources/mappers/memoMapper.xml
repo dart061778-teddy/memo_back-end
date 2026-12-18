@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.memo.MemoMapper">
+    <select id="memoList">
+        select *
+        from memo
+        where title LIKE '%${title}%'
+<!--        <where>-->
+<!--            <if test="title != null and title != ''">-->
+<!--                title LIKE '%${title}%'-->
+<!--            </if>-->
+<!--            <if test="type != null and type != ''">-->
+<!--                and type = #{type}-->
+<!--            </if>-->
+<!--        </where>-->
+    </select>
+
+    <update id="memoRestore">
+        update memo
+        set is_delete = 'N'
+        where id = #{id}
+    </update>
+
+    <delete id="delete">
+        delete
+        from memo
+        where id = #{id}
+    </delete>
+
+    <insert id="save">
+        insert into
+        memo
+        set title = #{title},
+            content = #{content}
+    </insert>
+    <update id="update">
+        update memo
+        set title = #{title},
+            content = #{content}
+        where id = #{id}
+    </update>
+
+    <select id="listId">
+        select id, title, content
+        from memo
+        where id = #{id}
+    </select>
+
+    <select id="resList">
+        select *
+        from memo
+    </select>
+
+    <select id="search">
+        select *
+        from memo
+        where
+        title  like "%${title}%"
+        <if test="type != null">
+        and
+        type = #{type}
+        </if>
+    </select>
+
+
+</mapper>

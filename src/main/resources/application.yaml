@@ -1,0 +1,13 @@
+
+spring:
+  application:
+    name: memo
+  datasource:
+    url: jdbc:mariadb://localhost:3306/test
+    username: root
+    password: korea3203!
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true # mapping 할때 스네이크 -> 카멜케이스로 바꿔준다
+  mapper-locations: mappers/**/*.xml
